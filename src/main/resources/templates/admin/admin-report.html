@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* General Body Styles */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f7f9fc;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    /* Headings */
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #1f3a93;
+        font-size: 2.2em;
+    }
+
+    h2 {
+        margin-top: 40px;
+        margin-bottom: 15px;
+        color: #34495e;
+        border-left: 6px solid #1f3a93;
+        padding-left: 10px;
+        font-size: 1.5em;
+    }
+
+    /* Summary Section */
+    ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    ul li {
+        background-color: #ffffff;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        flex: 1 1 200px;
+        font-weight: bold;
+        color: #1f3a93;
+    }
+
+    /* Tables */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #1f3a93;
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f0f4f8;
+    }
+
+    /* Hover effect on rows */
+    tbody tr:hover {
+        background-color: #d6e0f0;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Highlight important info */
+    td.status-approved {
+        color: green;
+        font-weight: bold;
+    }
+
+    td.status-pending {
+        color: orange;
+        font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        ul {
+            flex-direction: column;
+        }
+
+        table, th, td {
+            font-size: 0.9em;
+        }
+    }
+  </style>
+</head>
+<body>
+<h1>Admin Report</h1>
+
+<!-- Summary -->
+<h2>Summary</h2>
+<ul>
+  <li>Total Cars: <span th:text="${totalCars}"></span></li>
+  <li>Approved Cars: <span th:text="${approvedCars}"></span></li>
+  <li>Pending Cars: <span th:text="${pendingCars}"></span></li>
+  <li>Total Sellers: <span th:text="${totalSellers}"></span></li>
+  <li>Total Buy Requests: <span th:text="${totalBuyRequests}"></span></li>
+</ul>
+
+<!-- Cars Table -->
+<h2>Cars</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Brand</th>
+    <th>Model</th>
+    <th>Fuel</th>
+    <th>Price</th>
+    <th>Status</th>
+    <th>Seller Name</th>
+    <th>Date Added</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="car : ${cars}">
+    <td th:text="${car.id}"></td>
+    <td th:text="${car.brand}"></td>
+    <td th:text="${car.model}"></td>
+    <td th:text="${car.fuel}"></td>
+    <td th:text="${car.price}"></td>
+    <td th:text="${car.status}"></td>
+    <td th:text="${car.sellerName}"></td>
+    <td th:text="${#temporals.format(car.dateAdded,'dd-MM-yyyy HH:mm')}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<!-- Sellers Table -->
+<h2>Sellers</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Registration Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="seller : ${sellers}">
+    <td th:text="${seller.id}"></td>
+    <td th:text="${seller.name}"></td>
+    <td th:text="${seller.email}"></td>
+    <td th:text="${#temporals.format(seller.registrationDate,'dd-MM-yyyy HH:mm')}"></td>
+  </tr>
+  </tbody>
+</table>
+
+<!-- Buy Requests Table -->
+<h2>Buy Requests</h2>
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Buyer Name</th>
+    <th>Mobile</th>
+    <th>Address</th>
+    <th>Car Name</th>
+    <th>Car Price</th>
+    <th>Status</th>
+    <th>Request Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="req : ${buyRequests}">
+    <td th:text="${req.id}"></td>
+    <td th:text="${req.buyerName}"></td>
+    <td th:text="${req.mobile}"></td>
+    <td th:text="${req.address}"></td>
+    <td th:text="${req.carName}"></td>
+    <td th:text="${req.carPrice}"></td>
+    <td th:text="${req.status}"></td>
+    <td th:text="${#temporals.format(req.registrationDate,'dd-MM-yyyy HH:mm')}"></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

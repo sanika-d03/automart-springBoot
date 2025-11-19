@@ -1,0 +1,135 @@
+/* ========================
+   Add Car Page CSS
+======================== */
+
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f2937;
+    color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.dashboard-header .header-title {
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background-color: #e53e3e;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #c53030;
+}
+
+/* Main Content Container */
+.content-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Add Car Card */
+.add-car-card {
+    background-color: #ffffff;
+    padding: 30px 25px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.add-car-card h2.card-title {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    color: #1f3a93;
+}
+
+/* Form Styling */
+.add-car-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.add-car-form .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.add-car-form label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.add-car-form input {
+    padding: 10px 12px;
+    font-size: 1em;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.add-car-form input:focus {
+    outline: none;
+    border-color: #1f3a93;
+    box-shadow: 0 0 5px rgba(31, 58, 147, 0.3);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.add-car-btn {
+    padding: 12px 25px;
+    background-color: #1f3a93;
+    color: #fff;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-car-btn:hover {
+    background-color: #162c6b;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .content-container {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+}

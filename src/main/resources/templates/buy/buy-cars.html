@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Cars</title>
+    <link rel="stylesheet" th:href="@{/css/buy-cars.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+
+</head>
+<body>
+<div th:replace="~{layout/header :: navbar}"></div>
+
+<div class="container">
+    <h1>Available Cars for Purchase</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price (₹)</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="car : ${carsList}">
+            <td th:text="${car.brand}">Brand</td>
+            <td th:text="${car.model}">Model</td>
+            <td th:text="${car.price}">Price</td>
+            <td>
+                <a th:href="@{/buy/form/{id}(id=${car.id})}" class="buy-btn">Buy</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

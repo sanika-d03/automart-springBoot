@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Car Form</title>
+    <link rel="stylesheet" th:href="@{/css/buy-form.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Buy Car</h1>
+    <form th:action="@{/buy/submit}" method="post" th:object="${request}">
+        <input type="hidden" th:field="*{carId}" />
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" th:field="*{buyerName}" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <label>Address</label>
+            <input type="text" th:field="*{address}" placeholder="Enter your address" required>
+        </div>
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" th:field="*{mobile}" placeholder="Enter mobile number" required>
+        </div>
+        <div class="form-group">
+            <label>Car Name</label>
+            <input type="text" th:field="*{carName}" readonly>
+        </div>
+        <div class="form-group">
+            <label>Car Price (₹)</label>
+            <input type="text" th:field="*{carPrice}" readonly>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">Submit Buy Request</button>
+            <a th:href="@{/buy/cars}" class="cancel-btn">Cancel</a>
+        </div>
+
+
+    </form>
+</div>
+</body>
+</html>

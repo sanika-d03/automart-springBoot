@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link rel="stylesheet" th:href="@{/css/thank-you.css}">
+    <!-- Razorpay script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Thank You!</h1>
+    <p th:text="'Hi ' + ${buyerName} + ', your buy request has been submitted successfully.'"></p>
+    <p>Your amount to pay: <strong>₹<span th:text="${amount}"></span></strong></p>
+    <button class="pay-btn" id="payButton">Pay Now</button>
+</div>
+
+<script>
+    document.getElementById('payButton').onclick = function(e) {
+        e.preventDefault();
+
+        var amount = /*[[${amount}]]*/ 0 * 100; // Razorpay amount is in paise
+        var options = {
+            "key": "YOUR_RAZORPAY_KEY", // Replace with your Razorpay key
+            "amount": amount,
+            "currency": "INR",
+            "name": "AutoMart",
+            "description": "Car Purchase Payment",
+            "handler": function (response){
+                alert("Payment successful! Payment ID: " + response.razorpay_payment_id);
+                // Here you can call your backend to update payment status
+            },
+            "prefill": {
+                "name": /*[[${buyerName}]]*/ "Buyer",
+                "email": "buyer@example.com" // You can pass email from backend
+            },
+            "theme": {
+                "color": "#1f3a93"
+            }
+        };
+        var rzp1 = new Razorpay(options);
+        rzp1.open();
+    }
+</script>
+</body>
+</html>

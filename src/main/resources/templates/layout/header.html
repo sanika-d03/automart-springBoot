@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Automart Navbar</title>
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+
+</head>
+
+<body>
+<div th:replace="~{layout/header :: navbar}"></div>
+<header th:fragment="navbar">
+    <nav class="navbar">
+        <h2 class="logo">Automart: Online Car Marketplace</h2>
+        <ul>
+            <li><a th:href="@{/}">Home</a></li>
+            <li><a th:href="@{/about}">About</a></li>
+            <li><a th:href="@{/buy/cars}">Buy Car</a></li>
+            <li><a th:href="@{/seller/login}">Sell Car</a></li>
+            <li><a th:href="@{/seller/register}">Register</a></li>
+            <li><a th:href="@{/contact}">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+</body>
+</html>

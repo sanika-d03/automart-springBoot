@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Car</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+</head>
+<body>
+
+<div th:replace="~{layout/header :: navbar}"></div>
+
+<header class="dashboard-header">
+    <div class="header-title">Add New Car</div>
+
+    <form th:action="@{/seller/logout}" method="post">
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</header>
+
+<main class="content-container">
+    <div class="add-car-card">
+
+        <h2 class="card-title">Add Car Details</h2>
+
+        <form th:action="@{/seller/add-car}" th:object="${car}" method="post" class="add-car-form">
+
+            <div class="form-group">
+                <label for="brand">Brand</label>
+                <input type="text" id="brand" th:field="*{brand}" placeholder="Enter car brand" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Model</label>
+                <input type="text" id="model" th:field="*{model}" placeholder="Enter car model" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fuel">Fuel</label>
+                <input type="text" id="fuel" th:field="*{fuel}" placeholder="Petrol / Diesel / EV" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input type="number" id="price" th:field="*{price}" placeholder="Enter price" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="add-car-btn">Add Car</button>
+            </div>
+
+        </form>
+
+    </div>
+</main>
+
+</body>
+</html>

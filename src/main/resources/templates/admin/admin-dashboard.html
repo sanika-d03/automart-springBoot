@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+</head>
+<body>
+
+<!-- Header -->
+<div class="header-red">
+    <span>Admin Dashboard</span>
+    <a th:href="@{/admin/logout}" class="btn btn-sm btn-light">Logout</a>
+</div>
+
+<div class="container my-4">
+
+    <!-- Pending Cars -->
+    <h2 class="title-red">Pending Cars</h2>
+    <table class="table table-striped table-bordered table-dark-custom">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Fuel</th>
+            <th>Price</th>
+            <th>Seller</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="car : ${pendingCars}">
+            <td th:text="${car.id}"></td>
+            <td th:text="${car.brand}"></td>
+            <td th:text="${car.model}"></td>
+            <td th:text="${car.fuel}"></td>
+            <td th:text="${#numbers.formatDecimal(car.price, 0, 'COMMA', 1, 'POINT')}"></td>
+            <td th:text="${car.sellerName}"></td>
+            <td>
+                <a th:href="@{/admin/approve-car/{id}(id=${car.id})}" class="btn btn-success btn-sm">Approve</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(pendingCars)}">
+            <td colspan="7" class="text-center">No cars currently awaiting approval.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!-- Pending Buy Requests -->
+    <h2 class="title-blue">Pending Buy Requests</h2>
+    <table class="table table-striped table-bordered table-dark-custom">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Car</th>
+            <th>Buyer Name</th>
+            <th>Address</th>
+            <th>Mobile</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${pendingBuyRequests}">
+            <td th:text="${request.id}"></td>
+            <td th:text="${request.carModel}"></td>
+            <td th:text="${request.buyerName}"></td>
+            <td th:text="${request.address}"></td>
+            <td th:text="${request.mobile}"></td>
+            <td>
+                <a th:href="@{/admin/contact-buyer/{id}(id=${request.id})}" class="btn btn-info btn-sm">Contact</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(pendingBuyRequests)}">
+            <td colspan="6" class="text-center">No pending buy requests.</td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us | Automart</title>
+
+    <!-- external CSS -->
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+
+<body>
+
+<!-- Include Navbar fragment -->
+<div th:replace="layout/header :: navbar"></div>
+
+<section class="about-container">
+    <div class="about-content">
+        <h1>About Us</h1>
+
+        <p>
+            Automart is a trusted online car marketplace where you can buy and sell
+            cars easily and securely. Our mission is to connect buyers and sellers in
+            a safe, transparent, and convenient way.
+        </p>
+
+        <ul>
+            <li>✔ Verified car listings with full details</li>
+            <li>✔ Easy search and filter options</li>
+            <li>✔ Secure transactions and support</li>
+        </ul>
+
+        <div class="btn-group">
+            <a class="btn-primary" th:href="@{/home}">Browse Cars</a>
+            <a class="btn-outline" th:href="@{/seller/login}">Sell Your Car</a>
+        </div>
+    </div>
+
+    <div class="about-image">
+        <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="Car Image">
+    </div>
+</section>
+
+</body>
+</html>

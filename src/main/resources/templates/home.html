@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automart - Home</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f0f4f8; }
+        header { background: #1f3a93; color: white; padding: 20px; text-align: center; }
+        h1 { margin: 0; }
+        .slider-container { position: relative; max-width: 100%; margin: auto; overflow: hidden; }
+        .slide { display: none; }
+        .slide img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; }
+
+        .car-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 30px; }
+        .car-card { background: #fff; border-radius: 10px; width: 250px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden; text-align: center; }
+        .car-card img { width: 100%; height: 150px; object-fit: cover; }
+        .car-card h3 { margin: 10px 0; color: #1f3a93; }
+        .car-card p { margin: 5px 0; font-size: 0.9em; }
+        .price { font-weight: bold; color: #28a745; }
+        .btn { display: inline-block; margin: 10px 0 15px 0; padding: 8px 12px; background: #1f3a93; color: white; text-decoration: none; border-radius: 5px; }
+        .btn:hover { background: #162f6f; }
+        footer { text-align: center; padding: 20px; background: #ddd; margin-top: 30px; }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="layout/header :: navbar"></div>
+
+<!-- Hero Slider -->
+<section class="hero-section">
+    <div class="slider-container">
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="car1">
+        </div>
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="car2">
+        </div>
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg" alt="car3">
+        </div>
+    </div>
+</section>
+
+<!-- Available Cars Section -->
+<section class="cards-section">
+    <h1>Welcome to Automart: Online car Marketplace</h1>
+    <p>Register as Seller to list your car or browse approved cars to buy!</p>
+
+    <h2>Available Cars for Sale</h2>
+
+    <div class="car-container">
+
+        <!-- Car 1: Toyota Corolla -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="Toyota Corolla">
+            <h3>Toyota Corolla</h3>
+            <p>2020 • 25,000 km • Pune</p>
+            <p class="price">₹12,00,000</p>
+            <a href="https://www.cardekho.com/toyota/corolla" class="btn" target="_blank">View Details</a>
+        </div>
+
+        <!-- Car 2: Honda City -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg" alt="Honda City">
+            <h3>Honda City</h3>
+            <p>2019 • 35,000 km • Mumbai</p>
+            <p class="price">₹9,00,000</p>
+            <a href="https://www.cardekho.com/honda/city" class="btn" target="_blank">View Details</a>
+        </div>
+
+        <!-- Car 3: Hyundai Creta -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Hyundai Creta">
+            <h3>Hyundai Creta</h3>
+            <p>2021 • 15,000 km • Bangalore</p>
+            <p class="price">₹14,50,000</p>
+            <a href="https://www.cardekho.com/hyundai/creta" class="btn" target="_blank">View Details</a>
+        </div>
+
+        <!-- Car 4: Maruti Swift -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg" alt="Maruti Swift">
+            <h3>Maruti Swift</h3>
+            <p>2018 • 40,000 km • Delhi</p>
+            <p class="price">₹6,50,000</p>
+            <a href="https://www.cardekho.com/maruti/swift" class="btn" target="_blank">View Details</a>
+        </div>
+
+        <!-- Car 5: Mahindra XUV500 -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="Mahindra XUV500">
+            <h3>Mahindra XUV500</h3>
+            <p>2019 • 30,000 km • Hyderabad</p>
+            <p class="price">₹11,00,000</p>
+            <a href="https://www.cardekho.com/mahindra/xuv500" class="btn" target="_blank">View Details</a>
+        </div>
+
+        <!-- Car 6: Ford EcoSport -->
+        <div class="car-card">
+            <img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg" alt="Ford EcoSport">
+            <h3>Ford EcoSport</h3>
+            <p>2020 • 20,000 km • Chennai</p>
+            <p class="price">₹8,50,000</p>
+            <a href="https://www.cardekho.com/ford/ecosport" class="btn" target="_blank">View Details</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 AutoMart • Contact: automart@example.com</p>
+</footer>
+
+<script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let slides = document.getElementsByClassName("slide");
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+        slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, 2500);
+    }
+</script>
+
+</body>
+</html>
